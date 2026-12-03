@@ -1,8 +1,11 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
+import { INITIAL_LOGS } from '@/lib/data';
+import { OFFICE_REGISTRY, OFFICE_SERVICES, PRIOR_WORKS } from '@/lib/office';
 
-export default function ProfilePage() {
+export default function OfficePage() {
     const [copied, setCopied] = useState(false);
 
     const handleCopyEmail = () => {
@@ -17,13 +20,64 @@ export default function ProfilePage() {
                 {/* Header */}
                 <div className="mb-6 flex items-center justify-between pb-2">
                     <h1 className="text-xl font-bold uppercase tracking-tighter text-black">
-                        OPERATOR_SPEC_SHEET
+                        OFFICE_SPEC_SHEET
                     </h1>
                     <div className="text-right text-black">
                         <div>ID: JONGHOON_IM</div>
                         <div>ROLE: ARCHITECT / DEVELOPER</div>
                     </div>
                 </div>
+
+                {/* 0.1 OFFICE_REGISTRY */}
+                <div className="mb-8">
+                    <h2 className="mb-4 bg-black px-1 text-white w-fit">0.1 OFFICE_REGISTRY</h2>
+                    <div className="grid grid-cols-1 gap-1 text-xs text-zinc-700">
+                        {OFFICE_REGISTRY.map((r) => (
+                            <div key={r.key} className="flex flex-col sm:flex-row sm:justify-between border-b border-zinc-200 py-1 gap-1">
+                                <span className="text-zinc-400">{r.key}</span>
+                                <span className="text-black sm:text-right">{r.value}</span>
+                            </div>
+                        ))}
+                    </div>
+                    <h3 className="mt-6 mb-2 font-bold">[ SERVICES ]</h3>
+                    <ul className="space-y-1 text-xs text-zinc-700">
+                        {OFFICE_SERVICES.map((sv) => (
+                            <li key={sv}>&gt; {sv}</li>
+                        ))}
+                    </ul>
+                </div>
+
+                {/* 0.2 TRACK_RECORD */}
+                <div className="mb-10">
+                    <h2 className="mb-4 bg-black px-1 text-white w-fit">0.2 TRACK_RECORD</h2>
+                    <div className="flex flex-col sm:grid sm:grid-cols-2 gap-8 text-xs">
+                        <div>
+                            <h3 className="mb-2 font-bold">[ LMST_LOGS ] <span className="font-normal text-zinc-400">{INITIAL_LOGS.length} RECORDS</span></h3>
+                            <div className="flex flex-col">
+                                {INITIAL_LOGS.map((log) => (
+                                    <Link key={log.id} href={`/logs/${log.id}`} className="grid grid-cols-[70px_1fr_auto] gap-2 border-b border-zinc-200 py-1 hover:bg-[#00FF00]">
+                                        <span className="text-zinc-400">{log.id.replace("LOG_", "")}</span>
+                                        <span className="truncate text-black">{log.title}</span>
+                                        <span className="text-zinc-500">{log.phase}</span>
+                                    </Link>
+                                ))}
+                            </div>
+                        </div>
+                        <div>
+                            <h3 className="mb-2 font-bold">[ PRIOR_CONSTRUCTION_DOCUMENTS ]</h3>
+                            <div className="flex flex-col">
+                                {PRIOR_WORKS.map((w) => (
+                                    <div key={w.title} className="border-b border-zinc-200 py-1">
+                                        <div className="text-black">{w.title}</div>
+                                        <div className="text-zinc-500">FIRM: {w.firm} / ROLE: {w.role}</div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 className="mb-6 border-t border-black pt-6 font-bold uppercase tracking-tighter text-black">OPERATOR_SPEC_SHEET</h2>
 
                 {/* Main Content */}
                 <div className="flex flex-col sm:grid sm:grid-cols-2 gap-8">
@@ -134,11 +188,10 @@ if (Logic == true) {
                                         <div><span className="font-bold text-black">Seoul National Univ.</span> <span className="text-zinc-500">(Dept. of Arch)</span></div>
                                         <span className="text-green-600 font-bold">[RUNNING]</span>
                                     </div>
-                                    <div className="text-zinc-500 mb-2 pl-2">2015.03 ~ PRESENT | Lecturer</div>
+                                    <div className="text-zinc-500 mb-2 pl-2">2015.03 ~ PRESENT | Instructor</div>
                                     <ul className="list-disc pl-6 space-y-1 text-zinc-600">
-                                        <li>Digital Design Studio (2015~2023)</li>
-                                        <li>Design Computing (2015~2024)</li>
-                                        <li>Basic Studio 3, 4 (2017~2023)</li>
+                                        <li>Design Computing · Digital Design Studio · Foundation Studio 3, 4</li>
+                                        <li className="list-none -ml-4"><Link href="/research" className="hover:bg-black hover:text-white">&gt; FULL_RECORD: /RESEARCH</Link></li>
                                     </ul>
                                 </div>
                             </div>
@@ -166,9 +219,9 @@ if (Logic == true) {
                                 <div className="mb-4">
                                     <div className="flex justify-between items-baseline mb-1">
                                         <span className="font-bold text-zinc-800">TAAL Architects</span>
-                                        <span className="text-zinc-400 text-[10px]">[CLOSED]</span>
+                                        <span className="text-zinc-400 text-[10px]">[ALUMNI]</span>
                                     </div>
-                                    <div className="text-zinc-500 text-[10px] mb-1">2014.01 ~ 2024.01 | Principal</div>
+                                    <div className="text-zinc-500 text-[10px] mb-1">2014.01 ~ 2024.01 | Partner Designer</div>
                                     <div className="pl-3 border-l border-zinc-300 text-zinc-600 space-y-1">
                                         <div>- SNU Southern Academy <span className="text-zinc-400">(Kim Swoo Geun Award '16)</span></div>
                                         <div>- Songpa Wirye Kindergarten</div>
@@ -242,7 +295,7 @@ if (Logic == true) {
 
                 {/* Footer */}
                 <div className="mt-8 text-center text-zinc-400 text-[10px] uppercase">
-                    <p>LAST_UPDATED: 2026.01.16</p>
+                    <p>LAST_UPDATED: 2026.12.03</p>
                     <p>STATUS: ONLINE</p>
                 </div>
             </div>

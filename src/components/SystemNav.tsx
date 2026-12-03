@@ -82,7 +82,8 @@ export function SystemNav() {
             <div className="flex w-full sm:w-auto gap-1 mt-2 sm:mt-0 justify-between sm:justify-start overflow-x-auto no-scrollbar">
                 <NavLink href="/" label="INDEX" />
                 <NavLink href="/logs" label="LOGS" />
-                <NavLink href="/profile" label="PROFILE" />
+                <NavLink href="/research" label="RESEARCH" />
+                <NavLink href="/office" label="OFFICE" />
                 <NavLink href="/io" label="I/O" />
             </div>
 
