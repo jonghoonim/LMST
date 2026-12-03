@@ -15,7 +15,7 @@ export default function IOPage() {
 > [CONTACT_CHANNELS]
 > EMAIL:     jim@lmst.kr
 > INSTAGRAM: @jim_lmst
-> ADDRESS:   6-6, Tojeong-ro 2-gil, Mapo-gu, Seoul, ROK
+> ADDRESS:   B1 Garage 187, 150 Yeongdeungpo-ro, Yeongdeungpo-gu, Seoul, ROK
 
 > SENDING_PACKET...
 > WAITING_FOR_INPUT_
@@ -105,7 +105,7 @@ export default function IOPage() {
                                     filter: "grayscale(100%) invert(100%) contrast(150%)",
                                     border: 0
                                 }}
-                                src={`https://maps.google.com/maps?q=6-6,+Tojeong-ro+2-gil,+Mapo-gu,+Seoul,+Republic+of+Korea&t=&z=15&ie=UTF8&iwloc=&output=embed`}
+                                src={`https://maps.google.com/maps?q=150+Yeongdeungpo-ro,+Yeongdeungpo-gu,+Seoul,+Republic+of+Korea&t=&z=15&ie=UTF8&iwloc=&output=embed`}
                                 allowFullScreen
                             ></iframe>
 

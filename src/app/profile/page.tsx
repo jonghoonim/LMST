@@ -235,7 +235,7 @@ if (Logic == true) {
                         </div>
                         <div className="flex justify-between border-b border-zinc-200 py-1">
                             <span>LOCALE_ADDR (ko-KR)</span>
-                            <span>서울특별시 마포구 토정로2길 6-6</span>
+                            <span>서울특별시 영등포구 영등포로 150, 지하1층 가라지 187호</span>
                         </div>
                     </div>
                 </div>

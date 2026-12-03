@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# claude code skills (도구 — 웹사이트 코드 아님. 업데이트 시 재설치)
+/.claude/skills/
