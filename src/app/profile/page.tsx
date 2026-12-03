@@ -35,7 +35,7 @@ export default function ProfilePage() {
                                 <pre className="mb-4 bg-zinc-100 p-3 text-[10px] text-zinc-600 border border-zinc-200 whitespace-pre overflow-x-auto">
                                     {`// LMST_KERNEL_MANIFESTO
 if (Logic == true) {
-   return Material;
+   return Matter;
 } else {
    throw new Error("Form_Without_Reason");
 }

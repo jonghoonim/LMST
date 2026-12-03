@@ -15,7 +15,7 @@ type LogNode = {
     content?: string; // Only for text files
 };
 
-const MOCK_FILES: Omit<LogNode, "type">[] = [
+const OFFICE_FILES: Omit<LogNode, "type">[] = [
     {
         date: "2026.01.19",
         name: "LMST_OFFICE_STATEMENT",
@@ -23,19 +23,12 @@ const MOCK_FILES: Omit<LogNode, "type">[] = [
         size: "4KB",
         content: PHILOSOPHY_CONTENT
     },
-    { date: "2026.01.15", name: "Facade_Pattern_Test", ext: ".gh", size: "124KB" },
-    { date: "2026.01.14", name: "SH_Housing_Idea_Note", ext: ".txt", size: "2KB" },
-    { date: "2025.12.02", name: "Optimization_Logic_v3", ext: ".py", size: "15KB" },
-    { date: "2025.07.11", name: "Site_Analysis_Map", ext: ".dwg", size: "5.4MB" },
-    { date: "2025.04.20", name: "Structure_Review_Report", ext: ".pdf", size: "8.1MB" },
-    { date: "2024.11.05", name: "Concept_Sketch_Scans", ext: ".zip", size: "450MB" },
-    { date: "2024.01.02", name: "Kickoff_Meeting_Minutes", ext: ".hwp", size: "24KB" },
 ];
 
 export default function LogsIndexPage() {
     const [selectedFile, setSelectedFile] = useState<LogNode | null>(null);
 
-    // Merge Real Projects and Mock Files
+    // Merge projects and office files (real documents only)
     const nodes: LogNode[] = [
         ...INITIAL_LOGS.map((log: ProjectLog) => ({
             type: "PROJECT" as const,
@@ -44,7 +37,7 @@ export default function LogsIndexPage() {
             size: log.size,
             id: log.id,
         })),
-        ...MOCK_FILES.map((file) => ({
+        ...OFFICE_FILES.map((file) => ({
             type: "FILE" as const,
             date: file.date,
             name: file.name,
