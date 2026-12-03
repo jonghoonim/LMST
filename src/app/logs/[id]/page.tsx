@@ -215,6 +215,7 @@ export default function LogDetailPage({ params }: { params: Promise<{ id: string
                                     {log.archive.map((artifact, i) => {
                                         const typeColors: Record<string, string> = {
                                             SITE_PHOTO: "bg-emerald-600",
+                                            SKETCH: "bg-rose-600",
                                             MASS_STUDY: "bg-blue-600",
                                             RENDER_WIP: "bg-amber-500",
                                             RENDER_FINAL: "bg-black",
@@ -247,7 +248,7 @@ export default function LogDetailPage({ params }: { params: Promise<{ id: string
                                                         {/* Header row */}
                                                         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-2">
                                                             <span className="font-mono text-[10px] text-zinc-400">
-                                                                {artifact.timestamp.slice(11) || "—"}
+                                                                {artifact.timestamp.slice(11)}
                                                             </span>
                                                             <span className={clsx(
                                                                 "font-mono text-[10px] text-white px-1.5 py-0.5 uppercase tracking-wider",
