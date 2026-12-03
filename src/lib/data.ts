@@ -7,6 +7,21 @@ export type ArchiveArtifact = {
     meta?: string;           // file size, tool used, etc.
 };
 
+// Design logic: the process told as a causal chain (condition -> move -> result).
+export type ChainFigure = {
+    src: string;
+    caption?: string;
+    role?: "move" | "result";   // move = study/diagram that made the decision, result = what it produced
+    date?: string;              // "2026.09.03"
+    sketch?: boolean;           // hand sketch fragment
+};
+
+export type ChainStep = {
+    title: string;              // the move, short
+    because: string;            // cause -> move -> effect, one or two sentences
+    figures: ChainFigure[];
+};
+
 export type ProjectLog = {
     id: string;
     date: string;
@@ -20,6 +35,8 @@ export type ProjectLog = {
     rawImage?: string;
     images?: string[]; // Array of image paths for MOS-style grid display
     archive?: ArchiveArtifact[]; // Archaeological timeline artifacts
+    chain?: ChainStep[];         // Design logic (replaces the archive timeline when present)
+    premise?: string;            // the starting question, one line
     // OMA Style Data
     location?: string;
     client?: string;
@@ -45,6 +62,81 @@ export const INITIAL_LOGS: ProjectLog[] = [
         finalImage: "/projects/LOG_2609/LOG_2609_HERO.jpg",
         images: [
             "/projects/LOG_2609/LOG_2609_FINAL.jpg",
+        ],
+        premise: "The returned Annals need a new wing that hands the existing museum's order on, on a site 3 m below it.",
+        chain: [
+            {
+                title: "Take the lower ground as the new entry",
+                because: "The new site sits about 3 m below the existing museum. Instead of filling it up, we kept the drop and made it the level of a new entrance, so the old building stays on its plinth and the new wing starts one floor lower.",
+                figures: [
+                    { src: "/projects/LOG_2609/chain/s1_level_sketch.jpg", caption: "Section sketch: existing floor ±0, new lobby -3.3", date: "2026.09.03", sketch: true },
+                    { src: "/projects/LOG_2609/process/27_terrain.jpg", caption: "Terrain model of the valley" },
+                    { src: "/projects/LOG_2609/process/18_scope_axon.jpg", caption: "Existing museum and the extension area" },
+                ],
+            },
+            {
+                title: "Artifacts first",
+                because: "Artifacts have to reach the existing storage without crossing visitors. So the artifact-handling zone was placed first, directly against the storage, and the staff offices were stacked on top of it. Everything else had to work around this fixed back.",
+                figures: [
+                    { src: "/projects/LOG_2609/chain/s2_route_sketch.jpg", caption: "Plan sketch: the handling route along the existing storage", date: "2026.09.03", sketch: true },
+                    { src: "/projects/LOG_2609/chain/m1.jpg", caption: "01 Existing museum" },
+                    { src: "/projects/LOG_2609/chain/m2.jpg", caption: "02 Handling zone against the storage" },
+                    { src: "/projects/LOG_2609/chain/m3.jpg", caption: "03 Staff stacked above" },
+                ],
+            },
+            {
+                title: "Open the lower floor, lift the exhibitions",
+                because: "With the back fixed, the rest of the program became one volume. Its lower floor was pulled back to receive the new entrance and the south-facing ground, and the exhibitions were lifted above it. The emptied ground floor became public space.",
+                figures: [
+                    { src: "/projects/LOG_2609/chain/s3_section_sketch.jpg", caption: "Long section sketch: lobby at -3.3 under the exhibitions", date: "2026.09.03", sketch: true },
+                    { src: "/projects/LOG_2609/chain/m4.jpg", caption: "04 One main volume" },
+                    { src: "/projects/LOG_2609/chain/m5.jpg", caption: "05 Lower floor set back" },
+                    { src: "/projects/LOG_2609/process/26_ax_1f.jpg", caption: "Ground floor: three ways in, and the stair to stay on" },
+                    { src: "/projects/LOG_2609/process/40_r_arrival.jpg", caption: "Arrival plaza", role: "result", date: "2026.10.13" },
+                    { src: "/projects/LOG_2609/process/44_r_cafe.jpg", caption: "Forest cafe under the lifted halls", role: "result", date: "2026.10.13" },
+                ],
+            },
+            {
+                title: "Pull the three halls apart",
+                because: "In the existing museum the exhibitions are one block. Here the three halls were pulled apart so that yards for the public and for outdoor exhibitions open between them. Each hall then took its own height from the ceiling it needs, which set the skyline.",
+                figures: [
+                    { src: "/projects/LOG_2609/chain/s4_split_sketch.jpg", caption: "Sketch: halls 1, 2, 3 and the space left between them", date: "2026.09.03", sketch: true },
+                    { src: "/projects/LOG_2609/chain/m6.jpg", caption: "06 Halls split, heights by program" },
+                    { src: "/projects/LOG_2609/process/25_sections.jpg", caption: "Cross and long sections" },
+                    { src: "/projects/LOG_2609/process/41_r_meeting.jpg", caption: "Meeting yard", role: "result", date: "2026.10.13" },
+                    { src: "/projects/LOG_2609/process/42_r_reading.jpg", caption: "Reading yard", role: "result", date: "2026.10.13" },
+                    { src: "/projects/LOG_2609/process/48_r_outdoor.jpg", caption: "Outdoor exhibition", role: "result", date: "2026.10.13" },
+                ],
+            },
+            {
+                title: "Three routes cross at the link",
+                because: "The title 傳 asks how records are passed on, so we drew the paths they travel. Artifacts go from unloading through fumigation to the existing storage; visitors climb from the -3.00 lobby to the link space at 0.00 and on to the halls or the old museum; digital records run from the server to the immersive screens. The three meet and part at the 0.00 link space, which joins old and new on both floors.",
+                figures: [
+                    { src: "/projects/LOG_2609/process/22_plan_2f.jpg", caption: "Upper floor plan, old and new on one level" },
+                    { src: "/projects/LOG_2609/process/23_link_axon.jpg", caption: "Link space, axonometric" },
+                    { src: "/projects/LOG_2609/process/24_link_persp.jpg", caption: "Link space, working view" },
+                    { src: "/projects/LOG_2609/process/31_r_interior.jpg", caption: "Main hall", role: "result", date: "2026.10.08" },
+                ],
+            },
+            {
+                title: "A concrete plinth, a steel pavilion",
+                because: "The ground floor sits against the earth, so it is concrete. The halls above need wide open floors, so they are steel: the immersive hall spans 34.8 by 10.5 m without columns, and its 1.8 m Warren trusses hold the rigging and a catwalk. What the structure needed became part of what visitors see.",
+                figures: [
+                    { src: "/projects/LOG_2609/process/28_structure.jpg", caption: "Structural frame" },
+                    { src: "/projects/LOG_2609/process/20_revit_screen.jpg", caption: "Working model in Revit" },
+                    { src: "/projects/LOG_2609/process/46_r_clerestory.jpg", caption: "Clerestory", role: "result", date: "2026.10.13" },
+                    { src: "/projects/LOG_2609/process/47_r_catwalk.jpg", caption: "Rigging truss and catwalk", role: "result", date: "2026.10.13" },
+                ],
+            },
+            {
+                title: "The wing in the valley",
+                because: "Seen from the valley, the new wing stays below the existing museum and opens its ground to the forest.",
+                figures: [
+                    { src: "/projects/LOG_2609/process/30_r_main_eye.jpg", caption: "Approach", date: "2026.10.08" },
+                    { src: "/projects/LOG_2609/process/43_r_forest.jpg", caption: "Forest walk", date: "2026.10.13" },
+                    { src: "/projects/LOG_2609/process/45_r_diagonal.jpg", caption: "Diagonal path", date: "2026.10.13" },
+                ],
+            },
         ],
         archive: [
             {

@@ -1,26 +1,57 @@
-@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css");
 @import "tailwindcss";
 
+/* One typeface, two sizes, one grid. Type scales with the width of the window. */
 :root {
-  --foreground: #000000;
-  --background: #F4F4F4;
+  --outer-x: 1.25rem;
+  --outer-y: 2.5rem;
+  --gap: 1.25rem;
+  --leading: 1.3em;
+  --header-h: 3rem;
 }
 
-@layer base {
-  body {
-    @apply bg-[var(--background)] text-[var(--foreground)];
-    font-feature-settings: "ss04" on;
-    /* Optional: stylized sets if available */
-  }
+html {
+  font-size: 15px;
+  overflow-y: scroll;
+  scroll-padding-top: var(--header-h);
+}
 
-  html {
-    overflow-y: scroll;
+@media (min-width: 1024px) {
+  :root {
+    --outer-x: 2.5rem;
+    --outer-y: 3rem;
+    --gap: 2.5rem;
+    --header-h: 3.75rem;
   }
+  html {
+    font-size: clamp(14px, 0.95vw, 20px);
+  }
+}
+
+body {
+  background: #fff;
+  color: #000;
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: var(--leading);
+  letter-spacing: -0.005em;
+}
+
+h1, h2, h3, h4 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+::selection {
+  background: #000;
+  color: #fff;
 }
 
 @layer utilities {
-  .animate-blink {
-    animation: blink 1s step-end infinite;
+  .text-small {
+    font-size: 0.72em;
+    line-height: var(--leading);
   }
 
   .no-scrollbar::-webkit-scrollbar {
@@ -29,46 +60,14 @@
 
   .no-scrollbar {
     -ms-overflow-style: none;
-    /* IE and Edge */
     scrollbar-width: none;
-    /* Firefox */
   }
 
-  .font-roboto-condensed {
-    font-family: var(--font-roboto-condensed);
-  }
-
-  .font-swis721 {
-    font-family: "Swis721 Cn BT", "Swis721", var(--font-roboto-condensed), sans-serif;
-  }
-
-  .font-archivo {
-    font-family: var(--font-archivo-narrow);
-  }
-
+  /* kept for pages not yet moved to the new system */
+  .font-swis721,
+  .font-archivo,
+  .font-roboto-condensed,
   .font-pretendard {
-    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+    font-family: inherit;
   }
-
-  .font-consolas {
-    font-family: "Consolas", monospace;
-  }
-}
-
-@keyframes blink {
-
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
 }

@@ -1,28 +1,10 @@
 import type { Metadata } from "next";
-import { Archivo_Narrow, Geist_Mono, Roboto_Condensed } from "next/font/google"; // Removed separate Geist import
 import "./globals.css";
-import { SystemNav } from "@/components/SystemNav";
-
-import { SystemFooter } from "@/components/SystemFooter";
-
-const archivoNarrow = Archivo_Narrow({
-  variable: "--font-archivo-narrow",
-  subsets: ["latin"],
-});
-
-const robotoCondensed = Roboto_Condensed({
-  variable: "--font-roboto-condensed",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import { SiteHeader } from "@/components/SiteHeader";
 
 export const metadata: Metadata = {
   title: "LMST",
-  description: "Logic, Materiality, Structure, Time",
+  description: "LMST Architects. Logic, Matter, Space, Time.",
 };
 
 export default function RootLayout({
@@ -32,12 +14,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${archivoNarrow.variable} ${robotoCondensed.variable} ${geistMono.variable} antialiased font-sans bg-[#F4F4F4] text-black selection:bg-black selection:text-white pb-8`}
-      >
-        <SystemNav />
-        <div className="pt-12">{children}</div>
-        <SystemFooter />
+      <body className="antialiased">
+        <SiteHeader />
+        <main className="px-[var(--outer-x)] pb-[calc(var(--outer-y)*2)] pt-[var(--header-h)]">{children}</main>
       </body>
     </html>
   );

@@ -19,11 +19,12 @@ export const OFFICE_SERVICES = [
 export type PriorWork = { title: string; firm: string; role: string };
 
 export const PRIOR_WORKS: PriorWork[] = [
-    { title: "SNU Gwanak Arboretum", firm: "TAAL Architects", role: "Partner Designer · concept to construction documents" },
-    { title: "SNU Southern Academy (Kim Swoo Geun Preview Award 2016)", firm: "TAAL Architects", role: "Partner Designer · concept to construction documents" },
+    { title: "SNU Gwanak Arboretum, Education and Management Building", firm: "TAAL Architects", role: "Partner Designer · concept to construction documents" },
+    { title: "SNU Southern Research Forest (Kim Swoo Geun Preview Award 2016)", firm: "TAAL Architects", role: "Partner Designer · concept to construction documents" },
     { title: "Hwaseong Coffee Complex", firm: "TAAL Architects", role: "Partner Designer · concept to construction documents" },
     { title: "Songpa Wirye Kindergarten", firm: "TAAL Architects", role: "Partner Designer · concept to construction documents" },
-    { title: "Everland Camp Dome", firm: "TAAL Architects", role: "Partner Designer · concept to construction documents" },
+    { title: "Everland Forest Dome", firm: "TAAL Architects", role: "Partner Designer · concept to construction documents" },
+    { title: "Kwangshin High School", firm: "TAAL Architects", role: "Partner Designer" },
 ];
 
 export type TeachingEntry = { course: string; dept: string; years: string; status: "RUNNING" | "CLOSED" };
