@@ -36,6 +36,104 @@ export type ProjectLog = {
 
 export const INITIAL_LOGS: ProjectLog[] = [
     {
+        id: "LOG_2609",
+        date: "2026.10.14",
+        title: "Digital Oesago, National Museum of the Annals of the Joseon Dynasty",
+        phase: "Competition (2026)",
+        status: "UNREACHABLE",
+        size: "11.6GB",
+        finalImage: "/projects/LOG_2609/LOG_2609_HERO.jpg",
+        images: [
+            "/projects/LOG_2609/LOG_2609_FINAL.jpg",
+        ],
+        archive: [
+            {
+                timestamp: "2026.10.14 10:00",
+                type: "RENDER_FINAL",
+                src: "/projects/LOG_2609/LOG_2609_FINAL.jpg",
+                filename: "PR2433_main.jpg",
+                label: "Bird's-eye view. Unrendered 3D model, as the brief required.",
+                meta: "Unrendered 3D model (web-sized)",
+            },
+            {
+                timestamp: "2026.10.14 10:00",
+                type: "DOCUMENT",
+                src: "/projects/LOG_2609/archive/panel1.jpg",
+                filename: "PR2433_panel1.pdf",
+                label: "Submission panel 1 of 2.",
+                meta: "A1 portrait",
+            },
+            {
+                timestamp: "2026.10.14 10:00",
+                type: "DOCUMENT",
+                src: "/projects/LOG_2609/archive/panel2.jpg",
+                filename: "PR2433_panel2.pdf",
+                label: "Submission panel 2 of 2.",
+                meta: "A1 portrait",
+            },
+        ],
+        location: "Jinbu-myeon, Pyeongchang-gun, Gangwon-do",
+        client: "National Museum of the Annals of the Joseon Dynasty (Korea Heritage Service)",
+        program: "Museum Extension (Digital Exhibition, Education, Conservation) + Renovation of Administration Wing",
+        siteArea: "35,135.00 m²",
+        totalArea: "6,543.49 m² (Existing 3,658.51 + Addition 2,884.98)",
+        buildingScope: "2F (H: 16.00m)",
+        structure: "RC + Steel Frame",
+        exteriorFinish: "Anodized Aluminum Cassette Panel, Low-E Double-Glazed Curtain Wall / Existing Granite Retained",
+        architects: "LMST Architects",
+        description: `傳 · The Path the Records Travel
+
+[From Preservation to Transmission]
+
+The Odaesan copy of the Annals came back to where it belongs after a long time away. The Digital Oesago goes beyond preserving the returned records: it becomes a place that carries their value on to people and to the future.
+
+[Continuing the Order, Reorganizing the Relations]
+
+The new wing starts from the clear order of the existing buildings set along the terrain of Odaesan, and from the scale of the exhibition spaces carried over from the existing museum. The site, about 3m lower than the existing museum, is taken as a new entry level. Starting with the artifact-handling zone, which must connect directly to the existing storage, the positions and relations of the administration and support, public and exhibition programs are organized in turn.
+
+The operating system of the existing museum continues horizontally, while a lower floor opens to the new entrance and the south-facing outdoor space, and the exhibitions are placed above. The exhibition spaces, combined into one mass in the existing museum, are pulled apart in the new wing so that public space and outdoor exhibition space sit between them, and each is split into a mass of a different height according to the ceiling height it needs.
+
+In this way the new wing inherits the existing order and operating system, while separating and connecting the flows of visitors, staff and artifacts, so that different levels and programs work as one spatial system.
+
+[Design Process]
+
+01 The given land and scale: a site about 3m lower than the existing museum, and a 2,900 m² extension program
+02 Setting the artifact-handling zone: an anteroom connected directly to the existing storage, with artifact-handling programs placed first
+03 Stacking administration and staff: staff offices and support programs gathered above the artifact-handling zone
+04 Main program volume: the remaining programs, apart from the fixed administration zone, set as one basic volume
+05 Lower-floor setback: a setback that receives the new main entry and links to the south-facing outdoor space
+06 Exhibitions placed above: the emptied lower floor used as public space, exhibitions above
+07 Splitting the exhibition masses: widening the gaps between the three exhibition spaces to make in-between space for public and outdoor exhibition
+08 A hierarchy of heights by program: mass heights adjusted to the different floor heights of exhibition and administration
+
+--------------------------------------------------
+
+傳 · 기록이 지나는 길
+
+[보존에서 전승으로]
+
+오대산 사고본은 긴 시간을 지나 제자리로 돌아왔다. 디지털 외사고는 돌아온 기록을 보존하는 데서 나아가, 기록의 가치를 사람과 미래로 이어가는 장소가 된다.
+
+[질서를 잇고, 관계를 새롭게 조직하다]
+
+오대산의 지형을 따라 자리 잡은 기존 건축군의 명료한 질서와 기존관에서 이어지는 전시공간의 스케일을 신관의 출발점으로 삼는다. 기존관보다 약 3m 낮은 대지는 새로운 진입레벨로 받아들이고, 기존 수장고와 직접 연결되어야 하는 유물관리 영역을 시작으로 관리·지원, 공공, 전시 프로그램의 위치와 관계를 차례로 조직한다.
+
+기존관의 운영체계는 수평으로 이어가는 한편, 새로운 입구와 남향 외부공간에 열린 저층부를 만들고 전시공간은 상부에 배치한다. 기존관에서 하나의 매스로 결합되어 있던 전시공간은 신관에서 서로의 간격을 넓혀 공용공간과 외부 전시공간을 사이에 두고, 각 공간이 요구하는 층고에 따라 서로 다른 높이의 매스로 분절한다.
+
+이를 통해 기존의 질서와 운영체계를 이어받으면서도, 관람·관리·유물의 흐름을 분리하고 연결하며 서로 다른 레벨과 프로그램이 하나의 공간체계로 작동하는 신관을 계획한다.
+
+[디자인 프로세스]
+
+01 주어진 땅과 규모: 기존관보다 약 3m 낮은 대지와 2,900㎡의 증축 프로그램
+02 유물관리 영역의 설정: 기존 수장고와 직접 연결되는 전실과 유물관리 프로그램의 우선 배치
+03 관리·직원 영역의 적층: 유물관리 영역 상부에 직원 업무와 지원 프로그램을 집약
+04 주요 프로그램 볼륨: 기결정된 관리영역을 제외한 나머지 프로그램을 하나의 기본 볼륨으로 설정
+05 저층부 셋백(Setback): 새로운 주진입을 받아들이고, 남향의 외부공간과 연계하기 위한 저층부 셋백
+06 전시 프로그램의 상부 배치: 비워진 저층을 공공영역으로 사용하고 전시는 상부에 배치
+07 전시매스의 분절과 사이공간 확장: 세 전시공간의 간격을 넓혀 공용공간과 외부 전시공간이 들어서는 사이공간 형성
+08 프로그램에 따른 높이의 위계: 전시와 관리공간의 서로 다른 층고를 반영한 매스의 높이 조정`,
+    },
+    {
         id: "LOG_2606",
         date: "2026.07.20",
         title: "Seoul Startup Hub Gwanak",
