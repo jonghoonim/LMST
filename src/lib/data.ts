@@ -293,7 +293,7 @@ An Urban Interface for Growing Deep Tech
         phase: "Completed (2025)",
         status: "COMPILED",
         size: "12.4GB",
-        finalImage: "/projects/LOG_2506/LOG_2506_FINAL.jpg",
+        finalImage: "/projects/LOG_2506/LOG_2506_AXON.jpg",
         images: [
             "/projects/LOG_2506/LOG_2506_FINAL.jpg",
         ],
